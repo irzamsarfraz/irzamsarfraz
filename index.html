@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<!-- ════════════════════════════════════════════════════════════════
+     EDIT: page title + description (shows in browser tab & Google)
+     ════════════════════════════════════════════════════════════ -->
+<title>Irzam Sarfraz</title>
+<meta name="description" content="PhD candidate in Bioinformatics at Boston University. [EDIT: one line about your research.]">
+<meta name="author" content="Irzam Sarfraz">
+
+<!-- Social preview (optional; edit the URL once your site is live) -->
+<meta property="og:title" content="Irzam Sarfraz">
+<meta property="og:description" content="PhD candidate in Bioinformatics at Boston University.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://isarfraz.github.io">
+
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90' font-family='Georgia,serif'>I</text></svg>">
+
+<style>
+/* ═══════════════════════════════════════════════════════════════
+   DESIGN TOKENS — change these to restyle the whole site at once
+   ═══════════════════════════════════════════════════════════════ */
+:root{
+  --bg:#fdfcfa;
+  --surface:#f5f3ef;
+  --text:#1c1b19;
+  --muted:#6b6862;
+  --line:#e2ded6;
+  --accent:#8c1d1d;          /* deep crimson — swap for your own */
+  --accent-soft:#8c1d1d14;
+
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,Cambria,"Times New Roman",serif;
+  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,"Helvetica Neue",Arial,sans-serif;
+  --mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,monospace;
+
+  --maxw:1140px;
+  --gap:clamp(2.5rem,6vw,5rem);
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --bg:#131313;
+    --surface:#1c1c1b;
+    --text:#e8e6e1;
+    --muted:#9d9a93;
+    --line:#2e2d2b;
+    --accent:#e2716f;
+    --accent-soft:#e2716f1a;
+  }
+}
+
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{
+  margin:0;background:var(--bg);color:var(--text);
+  font-family:var(--sans);font-size:17px;line-height:1.65;
+  -webkit-font-smoothing:antialiased;
+}
+@media (max-width:600px){body{font-size:16px}}
+
+a{color:var(--accent);text-decoration:none;
+  border-bottom:1px solid color-mix(in srgb,var(--accent) 35%,transparent);
+  transition:border-color .15s,background-color .15s}
+a:hover{border-bottom-color:var(--accent);background:var(--accent-soft)}
+h1,h2,h3,h4{font-family:var(--serif);font-weight:600;line-height:1.2;
+  letter-spacing:-.015em;margin:0}
+p{margin:0 0 1.1em}
+p:last-child{margin-bottom:0}
+img{max-width:100%;height:auto;display:block}
+ul{margin:0;padding:0;list-style:none}
+
+/* skip link for keyboard/screen-reader users */
+.skip{position:absolute;left:-9999px;top:0;background:var(--accent);color:#fff;
+  padding:.6rem 1rem;z-index:99;border:0}
+.skip:focus{left:.5rem;top:.5rem}
+
+/* ── Layout: sticky sidebar + content column ─────────────────── */
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 clamp(1.25rem,5vw,3rem);
+  display:grid;grid-template-columns:minmax(230px,278px) 1fr;
+  gap:var(--gap);align-items:start}
+@media (max-width:860px){
+  .wrap{grid-template-columns:1fr;gap:2.5rem}
+}
+
+/* ── Sidebar ─────────────────────────────────────────────────── */
+.side{position:sticky;top:0;padding:clamp(2.5rem,7vh,4.5rem) 0 2rem;
+  max-height:100vh;overflow-y:auto;scrollbar-width:thin}
+@media (max-width:860px){
+  .side{position:static;max-height:none;overflow:visible;
+    padding-bottom:0;border-bottom:1px solid var(--line)}
+}
+
+.portrait{width:132px;height:132px;border-radius:50%;object-fit:cover;
+  background:var(--surface);border:1px solid var(--line);margin-bottom:1.4rem}
+/* Placeholder shown until you add a real photo */
+.portrait-ph{display:grid;place-items:center;font-family:var(--serif);
+  font-size:2.6rem;color:var(--muted)}
+
+.name{font-size:clamp(1.75rem,4vw,2.1rem);margin-bottom:.35rem}
+.role{color:var(--muted);font-size:.95rem;line-height:1.5;margin-bottom:1.25rem}
+.role strong{color:var(--text);font-weight:600}
+
+.links{font-size:.9rem;display:flex;flex-wrap:wrap;gap:.35rem .9rem;
+  margin-bottom:1.75rem}
+.links a{border-bottom:0;color:var(--muted);display:inline-flex;
+  align-items:center;gap:.35rem}
+.links a:hover{color:var(--accent);background:none}
+.links svg{width:15px;height:15px;flex:none}
+
+nav{border-top:1px solid var(--line);padding-top:1.1rem}
+nav a{display:block;border-bottom:0;color:var(--muted);font-size:.9rem;
+  padding:.3rem 0 .3rem .85rem;margin-left:-.85rem;
+  border-left:2px solid transparent;letter-spacing:.01em}
+nav a:hover{color:var(--text);background:none}
+nav a.active{color:var(--accent);border-left-color:var(--accent);font-weight:500}
+@media (max-width:860px){
+  nav{display:flex;flex-wrap:wrap;gap:.1rem 1.15rem}
+  nav a{border-left:0;margin-left:0;padding:.2rem 0}
+  nav a.active{border-left:0}
+}
+
+/* ── Main content ────────────────────────────────────────────── */
+main{padding:clamp(2.5rem,7vh,4.5rem) 0 5rem;min-width:0}
+section{margin-bottom:clamp(3rem,7vw,4.5rem);scroll-margin-top:2rem}
+section:last-child{margin-bottom:0}
+
+.eyebrow{font-family:var(--sans);font-size:.72rem;font-weight:600;
+  letter-spacing:.13em;text-transform:uppercase;color:var(--muted);
+  margin:0 0 .55rem;display:flex;align-items:center;gap:.75rem}
+.eyebrow::after{content:"";flex:1;height:1px;background:var(--line)}
+h2.head{font-size:clamp(1.4rem,3vw,1.65rem);margin-bottom:1.1rem}
+
+.prose{max-width:66ch}
+.lead{font-family:var(--serif);font-size:clamp(1.1rem,2.4vw,1.28rem);
+  line-height:1.55;margin-bottom:1.2em}
+
+/* Editable note markers — delete .todo spans when you fill content in */
+.todo{background:#ffe9662e;border-bottom:1px dashed var(--muted);
+  padding:0 .15em;color:inherit}
+
+/* Research cards */
+.cards{display:grid;gap:1rem;
+  grid-template-columns:repeat(auto-fit,minmax(235px,1fr))}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:6px;
+  padding:1.3rem 1.4rem}
+.card h3{font-size:1.05rem;margin-bottom:.4rem}
+.card p{font-size:.93rem;color:var(--muted);margin:0}
+
+/* Publication / talk / teaching entries */
+.entry{padding:1.05rem 0;border-top:1px solid var(--line)}
+.entry:first-child{border-top:0;padding-top:0}
+.entry-title{font-family:var(--serif);font-size:1.06rem;font-weight:600;
+  line-height:1.35;margin-bottom:.25rem}
+.entry-meta{font-size:.9rem;color:var(--muted);margin:0}
+.entry-meta em{font-style:italic;color:var(--text)}
+.me{font-weight:700;color:var(--text)}
+.tags{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.55rem}
+.tag{font-family:var(--mono);font-size:.72rem;letter-spacing:.02em;
+  border:1px solid var(--line);border-radius:99px;padding:.15rem .55rem;
+  color:var(--muted);background:var(--surface)}
+.tag a{border-bottom:0;color:inherit}
+.tag:has(a):hover{border-color:var(--accent)}
+.tag:has(a):hover a{color:var(--accent)}
+
+.year{font-family:var(--mono);font-size:.78rem;color:var(--muted);
+  letter-spacing:.04em}
+
+/* Two-column definition style rows (teaching, education) */
+.rows .entry{display:grid;grid-template-columns:7.5rem 1fr;gap:0 1.5rem;
+  align-items:baseline}
+@media (max-width:560px){
+  .rows .entry{grid-template-columns:1fr;gap:.2rem}
+}
+
+/* Callout / CV block */
+.callout{background:var(--surface);border:1px solid var(--line);border-radius:6px;
+  padding:1.35rem 1.5rem;display:flex;flex-wrap:wrap;gap:1rem 1.5rem;
+  align-items:center;justify-content:space-between}
+.callout p{margin:0;font-size:.95rem;color:var(--muted);max-width:44ch}
+.btn{display:inline-block;background:var(--accent);color:#fff;border-bottom:0;
+  font-size:.9rem;font-weight:500;padding:.6rem 1.15rem;border-radius:5px;
+  white-space:nowrap}
+.btn:hover{background:var(--text);color:var(--bg)}
+
+/* Contact */
+.contact-grid{display:grid;gap:1.4rem 2.5rem;
+  grid-template-columns:repeat(auto-fit,minmax(200px,1fr));max-width:66ch}
+.contact-grid dt{font-size:.72rem;font-weight:600;letter-spacing:.13em;
+  text-transform:uppercase;color:var(--muted);margin-bottom:.25rem}
+.contact-grid dd{margin:0;font-size:.97rem}
+
+footer{border-top:1px solid var(--line);margin-top:4rem;padding-top:1.4rem;
+  font-size:.83rem;color:var(--muted)}
+footer a{color:var(--muted)}
+
+@media print{
+  .side nav,.skip{display:none}
+  body{font-size:11pt}
+  .wrap{display:block;max-width:none}
+}
+</style>
+</head>
+
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<div class="wrap">
+
+<!-- ══════════════════════════════════════════════════════════════
+     SIDEBAR
+     ══════════════════════════════════════════════════════════ -->
+<header class="side">
+
+  <!-- PHOTO: drop a square headshot at assets/photo.jpg and replace
+       the <div> below with:
+       <img class="portrait" src="assets/photo.jpg" alt="Irzam Sarfraz"> -->
+  <div class="portrait portrait-ph" aria-hidden="true">IS</div>
+
+  <h1 class="name">Irzam Sarfraz</h1>
+
+  <!-- EDIT: your title / affiliation -->
+  <p class="role">
+    PhD Candidate, <strong>Bioinformatics</strong><br>
+    Boston University<br>
+    <span class="todo">[Lab / advisor name]</span>
+  </p>
+
+  <!-- EDIT: delete any link you don't want; fill in the # placeholders -->
+  <div class="links">
+    <a href="mailto:isarfraz@bu.edu">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 7 10 6 10-6"/></svg>Email</a>
+    <a href="#" title="Add your Google Scholar URL">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2 1 9l11 7 11-7-11-7Zm0 16.5L4.5 13.7V17c0 2.2 3.4 4 7.5 4s7.5-1.8 7.5-4v-3.3L12 18.5Z"/></svg>Scholar</a>
+    <a href="https://github.com/isarfraz">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7 0-.7 0-.7 1.2.1 1.9 1.2 1.9 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.2 4.6 18.2 5 18.2 5c.7 1.7.3 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .5Z"/></svg>GitHub</a>
+    <a href="#" title="Add your LinkedIn URL">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5ZM2.4 21h5.2V9H2.4v12Zm7.4 0H15v-6.5c0-1.7.3-3.4 2.5-3.4 2.1 0 2.1 2 2.1 3.5V21h5.2v-7.4c0-4.5-1-6.9-4.7-6.9-2.2 0-3.6 1.2-4.2 2.3h-.1V9H9.8v12Z"/></svg>LinkedIn</a>
+    <a href="#" title="Add your ORCID URL">
+      <svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="11" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M8.6 7.5h1.5v9H8.6v-9Zm3.3 0h3.1c2.4 0 3.9 1.9 3.9 4.5s-1.7 4.5-4 4.5h-3v-9Zm1.5 1.4v6.2h1.4c1.7 0 2.6-1.2 2.6-3.1 0-1.8-.8-3.1-2.6-3.1h-1.4Z"/></svg>ORCID</a>
+    <a href="assets/CV.pdf">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8l-5-5Z"/><path d="M14 3v5h5"/></svg>CV</a>
+  </div>
+
+  <nav aria-label="Sections">
+    <a href="#about">About</a>
+    <a href="#research">Research</a>
+    <a href="#publications">Publications</a>
+    <a href="#teaching">Teaching</a>
+    <a href="#talks">Talks &amp; Posters</a>
+    <a href="#cv">CV &amp; Education</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<!-- ══════════════════════════════════════════════════════════════
+     MAIN CONTENT
+     ══════════════════════════════════════════════════════════ -->
+<main id="main">
+
+  <!-- ── ABOUT ─────────────────────────────────────────────── -->
+  <section id="about">
+    <p class="eyebrow">About</p>
+    <div class="prose">
+      <p class="lead">
+        I'm a PhD candidate in the Bioinformatics Program at Boston University, where I work on
+        <span class="todo">[one-sentence description of your research — e.g. "computational methods for
+        single-cell RNA-seq analysis at scale"]</span>.
+      </p>
+      <p>
+        <span class="todo">[Second paragraph: the bigger question that motivates you. What problem are you
+        trying to solve, and why does it matter? Two or three sentences is plenty.]</span>
+      </p>
+      <p>
+        <span class="todo">[Third paragraph: your path here — previous degrees, industry or lab experience,
+        and what you're looking for next (postdoc, industry, collaborations).]</span>
+      </p>
+    </div>
+  </section>
+
+  <!-- ── RESEARCH ──────────────────────────────────────────── -->
+  <section id="research">
+    <p class="eyebrow">Research</p>
+    <h2 class="head">What I work on</h2>
+    <div class="prose" style="margin-bottom:1.6rem">
+      <p>
+        <span class="todo">[A short framing paragraph tying your projects together — the thread that makes
+        them one research program rather than three unrelated papers.]</span>
+      </p>
+    </div>
+
+    <!-- Duplicate a .card block to add another research area -->
+    <div class="cards">
+      <div class="card">
+        <h3><span class="todo">Research area one</span></h3>
+        <p>[Two sentences: the question, your approach, and the result or current status.]</p>
+      </div>
+      <div class="card">
+        <h3><span class="todo">Research area two</span></h3>
+        <p>[Two sentences: the question, your approach, and the result or current status.]</p>
+      </div>
+      <div class="card">
+        <h3><span class="todo">Research area three</span></h3>
+        <p>[Two sentences: the question, your approach, and the result or current status.]</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── PUBLICATIONS ──────────────────────────────────────── -->
+  <section id="publications">
+    <p class="eyebrow">Publications</p>
+    <h2 class="head">Selected publications</h2>
+    <div class="prose" style="margin-bottom:1.4rem">
+      <p style="font-size:.93rem;color:var(--muted)">
+        <span class="me">Bold</span> denotes my name. See
+        <a href="#">Google Scholar</a> for a complete list.
+      </p>
+    </div>
+
+    <ul>
+      <!-- ▼ COPY ONE <li class="entry"> BLOCK PER PAPER ▼ -->
+      <li class="entry">
+        <p class="entry-title"><span class="todo">Title of the paper goes here</span></p>
+        <p class="entry-meta">
+          <span class="me">Sarfraz I</span>, Coauthor A, Coauthor B, Senior Author C.<br>
+          <em>Journal Name</em> · <span class="year">2026</span>
+        </p>
+        <div class="tags">
+          <span class="tag"><a href="#">DOI</a></span>
+          <span class="tag"><a href="#">PDF</a></span>
+          <span class="tag"><a href="#">Code</a></span>
+        </div>
+      </li>
+
+      <li class="entry">
+        <p class="entry-title"><span class="todo">Second paper title</span></p>
+        <p class="entry-meta">
+          Coauthor A, <span class="me">Sarfraz I</span>, Senior Author C.<br>
+          <em>Journal Name</em> · <span class="year">2025</span>
+        </p>
+        <div class="tags">
+          <span class="tag"><a href="#">DOI</a></span>
+          <span class="tag"><a href="#">Code</a></span>
+        </div>
+      </li>
+
+      <li class="entry">
+        <p class="entry-title"><span class="todo">Preprint or in-review manuscript title</span></p>
+        <p class="entry-meta">
+          <span class="me">Sarfraz I</span>, Coauthor A, Senior Author C.<br>
+          <em>bioRxiv</em> · <span class="year">2025</span>
+        </p>
+        <div class="tags">
+          <span class="tag">Preprint</span>
+          <span class="tag"><a href="#">bioRxiv</a></span>
+        </div>
+      </li>
+      <!-- ▲ END repeatable block ▲ -->
+    </ul>
+  </section>
+
+  <!-- ── TEACHING ──────────────────────────────────────────── -->
+  <section id="teaching">
+    <p class="eyebrow">Teaching</p>
+    <h2 class="head">Teaching &amp; mentoring</h2>
+
+    <ul class="rows">
+      <!-- ▼ one block per course ▼ -->
+      <li class="entry">
+        <p class="year">Fall 2025</p>
+        <div>
+          <p class="entry-title" style="font-size:1rem"><span class="todo">Course number — Course Title</span></p>
+          <p class="entry-meta">Teaching Fellow · Boston University · [what you did: led weekly labs
+            for ~40 students, wrote R/Python assignments, held office hours]</p>
+        </div>
+      </li>
+      <li class="entry">
+        <p class="year">Spring 2025</p>
+        <div>
+          <p class="entry-title" style="font-size:1rem"><span class="todo">Course number — Course Title</span></p>
+          <p class="entry-meta">Teaching Assistant · Boston University · [brief description]</p>
+        </div>
+      </li>
+      <li class="entry">
+        <p class="year">2024–</p>
+        <div>
+          <p class="entry-title" style="font-size:1rem">Mentoring</p>
+          <p class="entry-meta"><span class="todo">[e.g. mentored two rotation students and one undergraduate
+            researcher on projects in X]</span></p>
+        </div>
+      </li>
+      <!-- ▲ end ▲ -->
+    </ul>
+  </section>
+
+  <!-- ── TALKS & POSTERS ───────────────────────────────────── -->
+  <section id="talks">
+    <p class="eyebrow">Talks &amp; Posters</p>
+    <h2 class="head">Selected presentations</h2>
+
+    <ul class="rows">
+      <!-- ▼ one block per talk/poster ▼ -->
+      <li class="entry">
+        <p class="year">Jul 2026</p>
+        <div>
+          <p class="entry-title" style="font-size:1rem"><span class="todo">Title of the talk</span></p>
+          <p class="entry-meta">Contributed talk · <em>Conference name</em>, City · <a href="#">slides</a></p>
+        </div>
+      </li>
+      <li class="entry">
+        <p class="year">Oct 2025</p>
+        <div>
+          <p class="entry-title" style="font-size:1rem"><span class="todo">Title of the poster</span></p>
+          <p class="entry-meta">Poster · <em>Conference name</em>, City · <a href="#">poster PDF</a></p>
+        </div>
+      </li>
+      <li class="entry">
+        <p class="year">Apr 2025</p>
+        <div>
+          <p class="entry-title" style="font-size:1rem"><span class="todo">Title of the presentation</span></p>
+          <p class="entry-meta">Invited talk · <em>Venue / seminar series</em></p>
+        </div>
+      </li>
+      <!-- ▲ end ▲ -->
+    </ul>
+  </section>
+
+  <!-- ── CV & EDUCATION ────────────────────────────────────── -->
+  <section id="cv">
+    <p class="eyebrow">CV &amp; Education</p>
+    <h2 class="head">Background</h2>
+
+    <ul class="rows" style="margin-bottom:1.8rem">
+      <li class="entry">
+        <p class="year">2022–</p>
+        <div>
+          <p class="entry-title" style="font-size:1rem">PhD, Bioinformatics</p>
+          <p class="entry-meta">Boston University · <span class="todo">[advisor, expected year]</span></p>
+        </div>
+      </li>
+      <li class="entry">
+        <p class="year"><span class="todo">20XX</span></p>
+        <div>
+          <p class="entry-title" style="font-size:1rem"><span class="todo">MS / BS, Field</span></p>
+          <p class="entry-meta"><span class="todo">[Institution]</span></p>
+        </div>
+      </li>
+      <li class="entry">
+        <p class="year"><span class="todo">20XX</span></p>
+        <div>
+          <p class="entry-title" style="font-size:1rem"><span class="todo">Awards &amp; honors</span></p>
+          <p class="entry-meta">[fellowship, travel award, best poster, etc.]</p>
+        </div>
+      </li>
+    </ul>
+
+    <div class="callout">
+      <p>Full CV with complete publication list, coursework, service, and technical skills.</p>
+      <!-- Put your PDF at assets/CV.pdf and this link just works -->
+      <a class="btn" href="assets/CV.pdf">Download CV (PDF)</a>
+    </div>
+  </section>
+
+  <!-- ── CONTACT ───────────────────────────────────────────── -->
+  <section id="contact">
+    <p class="eyebrow">Contact</p>
+    <h2 class="head">Get in touch</h2>
+    <div class="prose" style="margin-bottom:1.5rem">
+      <p>
+        I'm always glad to hear from people working on similar problems — and happy to talk with
+        prospective students about the Bioinformatics program at BU.
+      </p>
+    </div>
+
+    <dl class="contact-grid">
+      <div>
+        <dt>Email</dt>
+        <dd><a href="mailto:isarfraz@bu.edu">isarfraz@bu.edu</a></dd>
+      </div>
+      <div>
+        <dt>Office</dt>
+        <dd><span class="todo">[Building, room number]</span><br>Boston University</dd>
+      </div>
+      <div>
+        <dt>Elsewhere</dt>
+        <dd><a href="https://github.com/isarfraz">GitHub</a> ·
+            <a href="#">Scholar</a> ·
+            <a href="#">LinkedIn</a></dd>
+      </div>
+    </dl>
+
+    <footer>
+      <p>
+        © <span id="yr">2026</span> Irzam Sarfraz · Built with plain HTML &amp; CSS,
+        hosted on <a href="https://pages.github.com">GitHub Pages</a>.
+      </p>
+    </footer>
+  </section>
+
+</main>
+</div>
+
+<script>
+// Current year in the footer
+document.getElementById('yr').textContent = new Date().getFullYear();
+
+// Highlight the nav link for whichever section is currently on screen
+const links    = [...document.querySelectorAll('nav a')];
+const sections = links
+  .map(a => document.getElementById(a.getAttribute('href').slice(1)))
+  .filter(Boolean);
+
+function syncNav() {
+  const line = window.scrollY + window.innerHeight * 0.25;   // reading line
+  let current = 0;
+  sections.forEach((s, i) => {
+    if (s.getBoundingClientRect().top + window.scrollY <= line) current = i;
+  });
+  // at the very bottom, always light up the last section
+  if (window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 4) {
+    current = sections.length - 1;
+  }
+  links.forEach((a, i) => a.classList.toggle('active', i === current));
+}
+
+let queued = false;
+addEventListener('scroll', () => {
+  if (queued) return;
+  queued = true;
+  requestAnimationFrame(() => { queued = false; syncNav(); });
+}, { passive: true });
+addEventListener('resize', syncNav, { passive: true });
+syncNav();
+</script>
+</body>
+</html>
