@@ -1,6 +1,6 @@
 ![Irzam Sarfraz, PhD Candidate in Bioinformatics](banner.svg)
 
-Current work: I study cell subpopulations in the airway epithelium of smokers with **COPD** and develop **interpretable** Boolean-algebra methods for cell-identity markers. I also build single-cell tools and metadata standards, and analyze spatial and long-read data.
+I build computational tools and methods that turn single-cell and spatial genomics data into biological insight. My work spans analysis software, metadata standards for reproducible data, and interpretable methods for defining cell identity, applied to diseases such as COPD and lung cancer.
 
 [Website](https://irzamsarfraz.github.io) · [LinkedIn](https://www.linkedin.com/in/irzam-sarfraz-b1b34810b/)
 
